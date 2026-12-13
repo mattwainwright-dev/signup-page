@@ -162,11 +162,18 @@ textarea:focus {
   color: black;
 }
 
-#member-email:valid {
+/* Keep the original appearance while the signup controls are disabled. */
+#join :disabled {
+  opacity: 1;
+}
+
+#member-email:valid,
+#member-email:disabled {
   border: 2px solid seagreen;
 }
 
-input:invalid {
+input:invalid,
+#join input:disabled:not([type="email"]) {
   border: 2px dashed darkorange;
 }
 
@@ -195,7 +202,8 @@ input:invalid {
 }
 
 /* Styles the signup button with a black Pulse look */
-button {
+#join button {
+  margin: 0;
   background: black;
   color: cyan;
   border: 1px solid cyan;
@@ -203,7 +211,7 @@ button {
 }
 
 /* Fills the signup button with cyan on hover */
-button:hover {
+#join button:hover {
   background-color: cyan;
   color: black;
 }
